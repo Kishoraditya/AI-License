@@ -1,6 +1,6 @@
 # Privacy notice
 
-The log exists to show which AI systems use a covered work, for what purpose, and who is responsible. It is run by [Kishoraditya](https://github.com/Kishoraditya).
+The log exists to show which AI systems use a covered work, for what purpose, and who is responsible. It is run by [Kishoraditya Chaudhari](https://github.com/Kishoraditya).
 
 ## What is collected
 
