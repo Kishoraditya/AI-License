@@ -30,7 +30,7 @@ Never name a suspected violator in public, including in issues here. Publish tot
 
 ## Formal question
 
-> Subject: Request under Section 6(b), Human Use License 1.0: [project]
+> Subject: Request under Section 6(b), AI Access License 1.0: [project]
 >
 > Dear [name],
 >

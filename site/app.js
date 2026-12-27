@@ -51,8 +51,8 @@ async function showLog() {
   const records = entries.filter((e) => e.type === "record");
   const checked = new Set(entries.filter((e) => e.type === "org-verified").map((e) => e.receipt));
   stat("Records", entries.filter((e) => e.type === "record" || e.type === "redacted").length);
-  stat("AI systems", new Set(records.map((e) => e.ai_system.toLowerCase())).size);
-  stat("Including training", records.filter((e) => e.use === "Training or fine-tuning").length);
+  stat("AI systems", new Set(records.flatMap((e) => e.ai_system.toLowerCase().split(",").map((s) => s.trim()))).size);
+  stat("Including training", records.filter((e) => e.use.split(", ").includes("Training or fine-tuning")).length);
   for (const e of entries.slice(-200).reverse()) {
     const row = document.createElement("tr");
     cell(row, e.seq);
@@ -86,9 +86,17 @@ form.elements.operator_type.addEventListener("change", (event) => {
   form.elements.organisation.required = org;
   if (!org) form.elements.organisation.value = "";
 });
+// Checkboxes cannot be "at least one required" in HTML alone.
+function checkUses() {
+  const boxes = [...form.querySelectorAll("[name=use]")];
+  boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : "Choose at least one purpose.");
+}
+$("uses").addEventListener("change", checkUses);
+checkUses();
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
+  data.use = new FormData(form).getAll("use").join(", ");
   data.accepted = form.elements.accepted.checked;
   const title = `[AI access] ${data.project}`;
   if (event.submitter?.value === "email") {

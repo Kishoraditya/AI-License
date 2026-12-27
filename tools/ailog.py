@@ -69,8 +69,8 @@ AMEND_KEYS = {
     "v", "seq", "type", "date", "receipt", "reason", "alg", "prev", "hash",
 }
 LIMITS = {
-    "project": 60, "material": 120, "ai_system": 80, "provider": 80,
-    "model": 80, "organisation": 120,
+    "project": 60, "material": 120, "ai_system": 200, "provider": 120,
+    "model": 200, "organisation": 120,
 }
 SAFE_PUNCTUATION = frozenset(" .,:/()+&'*#-_")
 
@@ -122,6 +122,13 @@ def is_safe_text(value: str) -> bool:
         c in SAFE_PUNCTUATION or unicodedata.category(c)[0] in "LMN" for c in value)
 
 
+def split_uses(value: object) -> tuple[list[str], bool]:
+    """Return the chosen purposes in listed order, and whether all are listed."""
+    parts = value if isinstance(value, list) else str(value or "").split(",")
+    chosen = {clean(part) for part in parts} - {""}
+    return [use for use in USES if use in chosen], chosen <= set(USES)
+
+
 def validate_fields(fields: dict, projects: dict) -> tuple[dict, list[str]]:
     """Check submitted fields. Returns the cleaned fields and any problems."""
     out: dict = {}
@@ -147,9 +154,10 @@ def validate_fields(fields: dict, projects: dict) -> tuple[dict, list[str]]:
     if out["project"] and out["project"] not in projects:
         known = ", ".join(sorted(projects))
         problems.append(f"The project must be one of: {known}.")
-    out["use"] = clean(fields.get("use"))
-    if out["use"] not in USES:
-        problems.append("The purpose must be one of the listed options.")
+    uses, listed = split_uses(fields.get("use"))
+    out["use"] = ", ".join(uses)
+    if not uses or not listed:
+        problems.append("Choose one or more of the listed purposes.")
     out["operator_type"] = clean(fields.get("operator_type"))
     if out["operator_type"] not in OPERATOR_TYPES:
         problems.append("State whether the operator is an individual or an organisation.")
@@ -343,7 +351,7 @@ def write_checkpoint(entries: list[dict], directory: Path = CHECKPOINTS) -> Path
     if not entries or (done and done[-1]["size"] == len(entries)):
         return None
     point = {
-        "log": "Human Use License access log", "v": FORMAT, "alg": ALG,
+        "log": "AI Access License access log", "v": FORMAT, "alg": ALG,
         "size": len(entries), "head": head(entries),
         "time": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -423,7 +431,7 @@ def cmd_checkpoint(_args) -> None:
 
 def cmd_adopt(args) -> None:
     """Fill in the license template for a project."""
-    text = (ROOT / "licenses" / "Human-Use-1.0.txt").read_text("utf-8")
+    text = (ROOT / "licenses" / "AI-Access-1.0.txt").read_text("utf-8")
     for key, value in {
         "YEAR": args.year or str(now().year), "OWNER": args.owner,
         "RECORD_ADDRESS": args.record_address, "PUBLIC_LOG": args.public_log,

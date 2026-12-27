@@ -23,7 +23,7 @@ python3 tools/ailog.py adopt --owner "Your legal name" --contact "CONTACT ADDRES
 Then, in that project:
 
 - Add [`adopt/AGENTS.md`](../adopt/AGENTS.md), which coding agents often read first.
-- Say in the README: *Source-available under the Human Use License 1.0. AI use, including training, needs a free access record.*
-- Mark source files with `SPDX-License-Identifier: LicenseRef-Human-Use-1.0`.
+- Say in the README: *Source-available under the AI Access License 1.0. AI use, including training, needs a free access record.*
+- Mark source files with `SPDX-License-Identifier: LicenseRef-AI-Access-1.0`.
 - For npm, set `"license": "SEE LICENSE IN LICENSE"`.
 - On a website, use [`adopt/robots.txt`](../adopt/robots.txt) and send the headers shown inside it.

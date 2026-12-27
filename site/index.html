@@ -11,7 +11,7 @@
 <body>
 <header>
   <h1>Using AI on this work? Log it first.</h1>
-  <p>Projects under the <a href="Human-Use-1.0.txt">Human Use License</a> allow AI use, including training, once it is recorded here. It is free and needs no approval. One record covers 12 months.</p>
+  <p>Projects under the <a href="AI-Access-1.0.txt">AI Access License</a> allow AI use, including training, once it is recorded here. It is free and needs no approval. One record can list several AI tools and covers 12 months.</p>
   <nav><a href="#file">File a record</a> <a href="#log">See the log</a> <a href="https://github.com/Kishoraditya/AI-License">Source and limits</a></nav>
 </header>
 <main>
@@ -20,17 +20,21 @@
   <form id="form">
     <label>Project <select name="project" required></select></label>
     <label>Part of the work <input name="material" maxlength="120" value="All files" required></label>
-    <label>AI system <input name="ai_system" maxlength="80" placeholder="Claude Code, Cursor, GPTBot" required></label>
-    <label>AI provider <input name="provider" maxlength="80" placeholder="Anthropic, OpenAI, self-hosted" required></label>
-    <label>Model and version, if known <input name="model" maxlength="80"></label>
-    <label>Purpose <select name="use" required>
-      <option value="">Choose one</option>
-      <option>Reading or answering questions</option><option>Coding assistance</option>
-      <option>Review or testing</option><option>Search or indexing</option><option>Research</option>
-      <option>Training or fine-tuning</option><option>Evaluation or benchmarking</option><option>Other</option>
-    </select></label>
+    <label>AI systems (separate with commas) <input name="ai_system" maxlength="200" placeholder="Claude Code, Cursor, GPTBot" required></label>
+    <label>AI provider <input name="provider" maxlength="120" placeholder="Anthropic, OpenAI, self-hosted" required></label>
+    <label>Model and version, if known <input name="model" maxlength="200"></label>
     <label>Who directs the AI? <select name="operator_type" required><option>Individual</option><option>Organisation</option></select></label>
     <label id="org" hidden>Organisation's legal name (shown in the log) <input name="organisation" maxlength="120"></label>
+    <fieldset id="uses"><legend>Purpose (choose all that apply)</legend>
+      <label class="check"><input type="checkbox" name="use" value="Reading or answering questions"> <span>Reading or answering questions</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Coding assistance"> <span>Coding assistance</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Review or testing"> <span>Review or testing</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Search or indexing"> <span>Search or indexing</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Research"> <span>Research</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Training or fine-tuning"> <span>Training or fine-tuning</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Evaluation or benchmarking"> <span>Evaluation or benchmarking</span></label>
+      <label class="check"><input type="checkbox" name="use" value="Other"> <span>Other</span></label>
+    </fieldset>
     <label class="check"><input type="checkbox" name="accepted" required> <span>These details are true, and the operator accepts the license.</span></label>
     <div class="actions">
       <button type="submit" value="github">Continue on GitHub</button>

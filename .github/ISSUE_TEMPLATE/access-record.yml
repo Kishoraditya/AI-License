@@ -29,7 +29,7 @@ body:
     id: ai_system
     attributes:
       label: AI system
-      description: The tool or agent, not the company.
+      description: The tool or agent, not the company. Separate several with commas.
       placeholder: Claude Code, Cursor, GPTBot
     validations:
       required: true
@@ -51,7 +51,8 @@ body:
     id: use
     attributes:
       label: Purpose
-      description: Choose the training option if any training is included.
+      description: Choose all that apply. Include the training option if any training is involved.
+      multiple: true
       options:
         - Reading or answering questions
         - Coding assistance
@@ -85,5 +86,5 @@ body:
     attributes:
       label: Acceptance
       options:
-        - label: The details are true, and the operator accepts the [Human Use License 1.0](https://github.com/Kishoraditya/AI-License/blob/main/licenses/Human-Use-1.0.txt).
+        - label: The details are true, and the operator accepts the [AI Access License 1.0](https://github.com/Kishoraditya/AI-License/blob/main/licenses/AI-Access-1.0.txt).
           required: true

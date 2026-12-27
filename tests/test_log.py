@@ -167,6 +167,25 @@ class ValidationTests(unittest.TestCase):
                 _, problems = ailog.validate_fields({**FIELDS, **change}, PROJECTS)
                 self.assertTrue(problems)
 
+    def test_several_purposes(self):
+        for value in ("Research, Coding assistance", ["Research", "Coding assistance"]):
+            out, problems = ailog.validate_fields({**FIELDS, "use": value}, PROJECTS)
+            self.assertEqual((out["use"], problems), ("Coding assistance, Research", []))
+        _, problems = ailog.validate_fields({**FIELDS, "use": "Research, Fun"}, PROJECTS)
+        self.assertTrue(problems)
+
+    def test_every_logged_license_text_is_kept(self):
+        kept = {hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in (ROOT / "licenses").glob("*.txt")}
+        for entry in ailog.read_log():
+            if entry["type"] == "record":
+                self.assertIn(entry["license_sha256"], kept)
+
+    def test_demo_uses_the_current_terms(self):
+        current = (ROOT / "licenses/AI-Access-1.0.txt").read_text("utf-8")
+        demo = (ROOT / "examples/demo/LICENSE").read_text("utf-8")
+        self.assertEqual(demo.split("\n")[7:], current.split("\n")[7:])
+
     def test_registry_matches_license_text(self):
         for project in PROJECTS.values():
             name = project["license"].removeprefix("LicenseRef-") + ".txt"

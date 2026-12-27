@@ -23,7 +23,7 @@ Every entry has `v` (format version), `alg` (hash algorithm), `seq` (starting at
 
 `hash` is the SHA-256 of the canonical entry without `hash`.
 
-A `record` also has `project`, `material`, `ai_system`, `provider`, `model`, `use`, `operator_type`, `organisation`, `verification`, `license`, `license_sha256` and `fingerprint`. `license_sha256` is the hash of the unfilled license template in `licenses/`, so it identifies the exact terms accepted.
+A `record` also has `project`, `material`, `ai_system`, `provider`, `model`, `use`, `operator_type`, `organisation`, `verification`, `license`, `license_sha256` and `fingerprint`. `license_sha256` is the hash of the unfilled license template in `licenses/`, so it identifies the exact terms accepted. The first entry was filed under the earlier Human Use License draft, whose text stays in `licenses/` for that reason.
 
 ## Receipts and fingerprints
 
@@ -64,7 +64,7 @@ Open an issue whose title starts with `[AI access]` and whose body holds one `js
 }
 ```
 
-`use` must be one of the options in the [form](../.github/ISSUE_TEMPLATE/access-record.yml). An account can file 10 records in 24 hours; more wait for a person to review them.
+`use` holds one or more options, separated by commas, from the [form](../.github/ISSUE_TEMPLATE/access-record.yml). An account can file 10 records in 24 hours; more wait for a person to review them.
 
 ## Changing the format
 

@@ -1,9 +1,9 @@
 # AI-License
 
-**Log the AI access, then use the work.** The Human Use License lets anyone use, change and sell a work, much like MIT. AI use, including training, is allowed too, but only after the person or company running the AI files a short public record.
+**Log the AI access, then use the work.** The AI Access License lets anyone use, change and sell a work, much like MIT. AI use, including training, is allowed too, but only after the person or company running the AI files a short public record.
 
 - [File a record or see the log](https://kishoraditya.github.io/AI-License/)
-- [Read the license](licenses/Human-Use-1.0.txt)
+- [Read the license](licenses/AI-Access-1.0.txt)
 - [Use it on your project](docs/ADOPT.md)
 
 > **Status: draft, version 1.0.** No lawyer has reviewed it and no court has tested it. It was drafted with AI help. Please [open an issue](https://github.com/Kishoraditya/AI-License/issues) to criticise it.
@@ -41,7 +41,7 @@ Keep a copy of `log/entries.jsonl`. Later, `verify --previous your-copy.jsonl` s
 
 | Path | Contents |
 | --- | --- |
-| `licenses/` | The license text |
+| `licenses/` | The license text, and an earlier draft that log entry 1 refers to |
 | `log/`, `checkpoints/` | The public log and its signed checkpoints |
 | `projects.json` | Projects covered by this log |
 | `tools/`, `tests/` | The log tool, the issue processor and their tests |
@@ -51,4 +51,4 @@ Keep a copy of `log/entries.jsonl`. Later, `verify --previous your-copy.jsonl` s
 
 ## Licensing of this repository
 
-The tools, site and docs are under [Apache-2.0](LICENSE), so anyone can run their own log. The demo in `examples/demo/` is under the Human Use License. You may copy the license text unchanged for your own work; if you change its terms, give it another name.
+The tools, site and docs are under [Apache-2.0](LICENSE), so anyone can run their own log. The demo in `examples/demo/` is under the AI Access License. You may copy the license text unchanged for your own work; if you change its terms, give it another name.

@@ -33,7 +33,7 @@ jobs:
         run: |
           python3 tools/ailog.py verify
           python3 -c 'import json, os; print(json.dumps({"contact": os.environ["CONTACT"]}))' > site/config.json
-          cp log/entries.jsonl projects.json licenses/Human-Use-1.0.txt site/
+          cp log/entries.jsonl projects.json licenses/AI-Access-1.0.txt site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site

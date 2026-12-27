@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LicenseRef-Human-Use-1.0
+# SPDX-License-Identifier: LicenseRef-AI-Access-1.0
 """Say hello."""
 
 
