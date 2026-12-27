@@ -1,0 +1,50 @@
+name: Sign checkpoint
+# Signs the size and head of the log with this workflow's identity and records
+# the signature in Sigstore's public log, which the owner does not control.
+on:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: access-log
+  cancel-in-progress: false
+
+jobs:
+  checkpoint:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Write a checkpoint if the log grew
+        id: point
+        run: |
+          point="$(python3 tools/ailog.py checkpoint)" # a failed check stops here
+          echo "path=$point" >> "$GITHUB_OUTPUT"
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: steps.point.outputs.path != ''
+      - name: Sign, verify and publish
+        if: steps.point.outputs.path != ''
+        env:
+          POINT: ${{ steps.point.outputs.path }}
+        run: |
+          bundle="${POINT%.json}.sigstore.json"
+          cosign sign-blob --yes --bundle "$bundle" "$POINT"
+          cosign verify-blob --bundle "$bundle" \
+            --certificate-identity "https://github.com/${GITHUB_WORKFLOW_REF}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$POINT"
+          python3 tools/ailog.py verify
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add checkpoints
+          git commit -m "log: sign checkpoint"
+          git push || { git pull --rebase && git push; }

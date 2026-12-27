@@ -1,0 +1,34 @@
+:root{color-scheme:light dark;--bg:#fbfaf7;--ink:#1d2421;--soft:#57615c;--line:#cfd4cf;--card:#fff;--accent:#0b5d4b;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--ink:#ecefec;--soft:#a5afa9;--line:#39423d;--card:#1b211e;--accent:#7fd3bb;--on:#0d1512}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,main{max-width:58rem;margin:auto;padding:0 1.25rem}
+header{padding-top:3.5rem}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.12;margin:0 0 1rem;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.4rem;margin:3rem 0 1rem}
+header p{max-width:42rem}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem;align-content:start}
+[hidden]{display:none!important}
+input,select{font:inherit;font-weight:400;padding:.55rem .6rem;min-width:0;width:100%;border:1px solid var(--soft);border-radius:5px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:.6rem;font-weight:400}
+.check input{width:1.2rem;height:1.2rem;flex:none;margin-top:.15rem}
+.check,.actions,form .note{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+button{font:inherit;font-weight:600;padding:.6rem 1.1rem;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:var(--on);cursor:pointer}
+button.quiet{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{color:var(--soft);font-size:.92rem;margin:0}
+section:last-child{padding-bottom:4rem}
+#status{border-left:4px solid var(--accent);padding-left:.8rem}
+#status.bad{border-color:#c0362c;font-weight:600}
+dl{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin:1.5rem 0}
+dl div{display:flex;flex-direction:column-reverse}
+dt{color:var(--soft);font-size:.92rem}
+dd{margin:0;font-size:1.7rem;font-weight:650;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-bottom:1rem}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;white-space:nowrap}

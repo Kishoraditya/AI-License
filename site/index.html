@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI access log</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Using AI on this work? Log it first.</h1>
+  <p>Projects under the <a href="Human-Use-1.0.txt">Human Use License</a> allow AI use, including training, once it is recorded here. It is free and needs no approval. One record covers 12 months.</p>
+  <nav><a href="#file">File a record</a> <a href="#log">See the log</a> <a href="https://github.com/Kishoraditya/AI-License">Source and limits</a></nav>
+</header>
+<main>
+<section id="file" aria-labelledby="file-title">
+  <h2 id="file-title">File a record</h2>
+  <form id="form">
+    <label>Project <select name="project" required></select></label>
+    <label>Part of the work <input name="material" maxlength="120" value="All files" required></label>
+    <label>AI system <input name="ai_system" maxlength="80" placeholder="Claude Code, Cursor, GPTBot" required></label>
+    <label>AI provider <input name="provider" maxlength="80" placeholder="Anthropic, OpenAI, self-hosted" required></label>
+    <label>Model and version, if known <input name="model" maxlength="80"></label>
+    <label>Purpose <select name="use" required>
+      <option value="">Choose one</option>
+      <option>Reading or answering questions</option><option>Coding assistance</option>
+      <option>Review or testing</option><option>Search or indexing</option><option>Research</option>
+      <option>Training or fine-tuning</option><option>Evaluation or benchmarking</option><option>Other</option>
+    </select></label>
+    <label>Who directs the AI? <select name="operator_type" required><option>Individual</option><option>Organisation</option></select></label>
+    <label id="org" hidden>Organisation's legal name (shown in the log) <input name="organisation" maxlength="120"></label>
+    <label class="check"><input type="checkbox" name="accepted" required> <span>These details are true, and the operator accepts the license.</span></label>
+    <div class="actions">
+      <button type="submit" value="github">Continue on GitHub</button>
+      <button type="submit" value="email" class="quiet" id="private" hidden>File privately by email</button>
+    </div>
+    <p class="note">GitHub is public and shows your account. Nothing is sent until you submit it there. If an email option is shown, it keeps your contact details out of public view. See the <a href="https://github.com/Kishoraditya/AI-License/blob/main/docs/PRIVACY.md">privacy notice</a>.</p>
+  </form>
+</section>
+<section id="log" aria-labelledby="log-title">
+  <h2 id="log-title">The log</h2>
+  <p id="status" role="status">Loading and checking the log.</p>
+  <dl id="stats"></dl>
+  <div class="scroll" tabindex="0" role="region" aria-label="Log entries"><table>
+    <thead><tr><th>No.</th><th>Date</th><th>Project</th><th>AI system</th><th>Purpose</th><th>Operator</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note">The log shows only AI use that someone declared. A missing entry is a reason to ask, not proof of a breach. Organisation names are as stated unless marked as checked.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

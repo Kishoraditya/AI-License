@@ -1,0 +1,89 @@
+name: AI access record
+description: Tell the owner that you are using AI on a covered project. Free, and no approval needed.
+title: "[AI access] "
+labels: ["access-record"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is public.** Your GitHub account will be visible on this issue. Don't enter personal contact details, code, prompts or passwords.
+        Prefer to stay private? Use the email option on the [record page](https://github.com/Kishoraditya/AI-License/blob/main/docs/PRIVACY.md#file-privately).
+        **AI agents:** get the approval of the person directing you before submitting this.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - demo
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: material
+    attributes:
+      label: Part of the work
+      placeholder: All files
+    validations:
+      required: true
+  - type: input
+    id: ai_system
+    attributes:
+      label: AI system
+      description: The tool or agent, not the company.
+      placeholder: Claude Code, Cursor, GPTBot
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: AI provider
+      placeholder: Anthropic, OpenAI, self-hosted
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      description: As far as you know. Leave empty if you don't.
+    validations:
+      required: false
+  - type: dropdown
+    id: use
+    attributes:
+      label: Purpose
+      description: Choose the training option if any training is included.
+      options:
+        - Reading or answering questions
+        - Coding assistance
+        - Review or testing
+        - Search or indexing
+        - Research
+        - Training or fine-tuning
+        - Evaluation or benchmarking
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: operator_type
+    attributes:
+      label: Who is the operator?
+      description: The person or organisation directing the AI.
+      options:
+        - Individual
+        - Organisation
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation's legal name
+      description: Only for organisations. This is shown in the public log.
+    validations:
+      required: false
+  - type: checkboxes
+    id: accepted
+    attributes:
+      label: Acceptance
+      options:
+        - label: The details are true, and the operator accepts the [Human Use License 1.0](https://github.com/Kishoraditya/AI-License/blob/main/licenses/Human-Use-1.0.txt).
+          required: true

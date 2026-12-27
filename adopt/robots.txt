@@ -1,0 +1,13 @@
+# AI use of this site needs a free access record first: RECORD_ADDRESS
+# robots.txt is a request. It does not block anyone.
+#
+# Send these HTTP headers too. They reserve text and data mining rights in a
+# machine-readable way and point to the terms:
+#   tdm-reservation: 1
+#   tdm-policy: RECORD_ADDRESS
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+Disallow: /

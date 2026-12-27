@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: File an access record by email instead
+    url: https://github.com/Kishoraditya/AI-License/blob/main/docs/PRIVACY.md#file-privately
+    about: Keeps your account and contact details off GitHub.
+  - name: Report a security problem privately
+    url: https://github.com/Kishoraditya/AI-License/blob/main/SECURITY.md
+    about: Please don't open a public issue for security problems.
